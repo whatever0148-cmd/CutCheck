@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CutCheck | Gathered skirt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="37" fill="none" stroke="currentColor" stroke-width="3"><path d="M34 10A16 16 0 1 0 34 30M28 12a10 10 0 1 0 0 16M19 19l5 5L38 8"/></svg>CutCheck</div><span>Gathered skirt &nbsp; / &nbsp; Pattern 01</span></header>
+<main>
+<h1>Measure twice. <em>Cut once.</em></h1>
+<p>Check two sets of body measurements before cutting into your fabric.</p>
+<div class="grid">
+<section>
+<div class="row"><h2>Measurements</h2><div class="units"><button id="cm" aria-pressed="true">cm</button><button id="inch" aria-pressed="false">in</button></div></div>
+<p>Use the same landmarks both times. Enter your proposed target in the second column.</p>
+<div class="fields" id="fields"><b>Body</b><b>First</b><b>Second</b></div>
+<div class="row actions"><button id="clear">Clear all</button><button id="reset">Load example ↻</button></div>
+<details><summary>How to measure</summary><p>Stand relaxed. Keep the tape level and snug at your natural waist and around the fullest part of your hips. Measure length from the waist seam down to your chosen hem. Repeat independently. If readings differ, measure again before choosing a target.</p></details>
+</section>
+<section class="layout">
+<div class="row"><h2>Cutting layout</h2><span id="count"></span></div>
+<div id="error" role="alert"></div>
+<div id="result">
+<div id="drawing"></div>
+<div class="key"><span>First cut</span><span>Second outline</span><span>Shortfall</span></div>
+<div id="list"></div>
+</div>
+</section>
+<section class="impact">
+<h2>Fabric at risk</h2>
+<div id="numbers" aria-live="polite"></div>
+<label for="reuse">Share of displaced fabric reused</label>
+<div class="row"><input id="reuse" type="range" min="0" max="100" step="5" value="0"><output id="pct">0%</output></div>
+<p>Assumes the first set was cut and the second is correct. Actual disposal depends on reuse. Roll offcuts are excluded.</p>
+</section>
+</div>
+<details class="math"><summary>Pattern assumptions and area calculation</summary>
+<p>All formulas use centimetres. Front and back each measure 0.65 × hips + 3 wide by length + 5 high. This gives 30% fullness relative to hips, 1.5 cm side seams, a 1 cm waist seam and a 4 cm hem. The folded waistband measures waist + 6 by 10, including 3 cm overlap and 3 cm total end allowances. Assume a side opening.</p>
+<p>Each rectangle has fixed grain and a fixed role. Any increase requires replacing that piece. Smaller pieces can be trimmed. Displaced area equals the full original area of replaced pieces plus strips trimmed from retained pieces. Estimated discard equals displaced area multiplied by the unused share. New fabric counts full replacement rectangles only. Calculations use unrounded dimensions. The diagram aligns each pair at one corner and spaces pieces apart for comparison.</p></details>
+<footer>CutCheck &nbsp; / &nbsp; Offline pattern study <span>Measurements stay on this page.</span></footer>
+</main>
+<script src="model.js"></script><script src="app.js"></script>
+</body></html>

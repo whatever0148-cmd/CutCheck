@@ -1,0 +1,40 @@
+const assert=require("node:assert/strict")
+const {compare,sample}=require("./model")
+const result=compare(...sample)
+assert.deepEqual(result.panels.map(p=>p.status),["Recut","Recut","Trim"])
+assert.ok(Math.abs(result.retired-10271.8)<1e-7)
+assert.equal(result.trim,20)
+assert.equal(result.fresh,10395)
+assert.equal(compare(sample[0],sample[0]).fresh,0)
+assert.deepEqual(compare(sample[1],sample[0]).panels.map(p=>p.status),["Recut","Recut","Recut"])
+assert.equal(compare([80,100,80],[81,100,78]).trim,272)
+for(const bad of [0,NaN,Infinity,300,-40])assert.throws(()=>compare([bad,100,80],sample[1]))
+assert.throws(()=>compare([150,90,80],sample[1]))
+
+// Exercise the actual page handlers with a small local DOM stand in.
+const fs=require("node:fs"),vm=require("node:vm")
+const html=fs.readFileSync("index.html","utf8")
+const field=()=>({children:[],append(x){this.children.push(x)},setAttribute(k,v){this[k]=v},focus(){}})
+const ids=Object.fromEntries([...html.matchAll(/id="(\w+)"/g)].map(m=>[m[1],field()]))
+ids.reuse.value=0
+vm.runInNewContext(["model.js","app.js"].map(f=>fs.readFileSync(f,"utf8")).join("\n"),{document:{getElementById:id=>ids[id],createElement:field}})
+assert.match(ids.numbers.innerHTML,/1.029 m²/)
+ids.inch.onclick()
+assert.match(ids.numbers.innerHTML,/11.078 ft²/)
+const waist=ids.fields.children[1]
+assert.equal(waist.value,29.9213)
+waist.value="30"
+waist.oninput()
+ids.cm.onclick()
+assert.equal(waist.value,76.2)
+ids.reuse.value=100
+ids.reuse.oninput()
+assert.match(ids.numbers.innerHTML,/0.000 m²/)
+ids.clear.onclick()
+assert.equal(ids.result.hidden,true)
+ids.reset.onclick()
+assert.equal(ids.result.hidden,false)
+waist.value="12cm"
+waist.oninput()
+assert.equal(ids.result.hidden,true)
+console.log("Panel geometry, areas, validation, units, reuse and page handlers passed.")
