@@ -1,6 +1,6 @@
 # CutCheck
 
-[Open the live demo](https://whatever0148-cmd.github.io/CutCheck/)
+[Watch the captioned walkthrough](https://whatever0148-cmd.github.io/CutCheck/demo.mp4) · [Open the live demo](https://whatever0148-cmd.github.io/CutCheck/)
 
 An offline measuring check for a rectangular gathered skirt. The example starts with two hypothetical readings. No account, installation, network connection or server is needed.
 
@@ -23,3 +23,7 @@ The design uses two identical gathered panels and one folded waistband with a si
 Each piece keeps its role and grain direction. Any increase beyond floating point tolerance calls for a fresh rectangle. A reduction alone allows trimming. Very small differences can round away on screen. The diagram compares shapes at a common scale within each view. It does not optimize placement on a roll or check selvage width. It assumes sufficient cloth and excludes closures, interfacing, print matching, shrinkage, piecing, cutting errors and construction tolerances.
 
 The example replaces two 66.7 × 77 cm pieces and trims 2 × 10 cm from the band. That displaces 10,291.8 cm². At zero reuse, estimated disposal is 1.02918 m². Replacement panels need 10,395 cm². These quantities answer different questions and must never be added as waste. Reuse is a user assumption. Neither reading is verified. No savings, environmental effect or real world accuracy has been measured.
+
+## Walkthrough credits
+
+The clip uses the app’s own sample data, English captions, Google Gemini text to speech and original instrumental audio. Codex assisted with the script and production.
