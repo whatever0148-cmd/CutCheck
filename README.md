@@ -1,5 +1,7 @@
 # CutCheck
 
+[Open the live demo](https://whatever0148-cmd.github.io/CutCheck/)
+
 An offline measuring check for a rectangular gathered skirt. The example starts with two hypothetical readings. No account, installation, network connection or server is needed.
 
 1. Open index.html in a browser.
@@ -12,7 +14,7 @@ Switching units converts the existing numbers. Calculations use centimetres inte
 
 ## Verify
 
-From this directory with Node installed, run `node test.js`. Only built in modules are used. Tests exercise geometry, invalid values, mixed dimension changes, display conversion and page handlers with a minimal simulated document. Visual rendering was not tested in a browser.
+From this directory with Node installed, run `node test.js`. Only built in modules are used. Tests exercise geometry, invalid values, mixed dimension changes, display conversion and page handlers with a minimal simulated document. The published unit toggle was checked in Chrome.
 
 ## Scope and limitations
 
